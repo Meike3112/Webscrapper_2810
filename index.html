@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Bücher finden</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="index.html" aria-label="Bücher finden, Startseite">Bücher<span>finden</span></a>
+      <span class="topbar-note">Deine nächste gute Lektüre</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Die Büchersuche</p>
+      <h1 id="page-title">Ein Buch, das zu dir passt.</h1>
+      <p class="intro-copy">Stöbere in der Sammlung und finde deine nächste Geschichte.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Bücher suchen und filtern">
+      <div class="search-field">
+        <label for="title-search">Buchtitel</label>
+        <input id="title-search" type="search" placeholder="Titel eingeben …" autocomplete="off">
+      </div>
+      <div class="filter-field">
+        <label for="rating-filter">Mindestbewertung</label>
+        <select id="rating-filter">
+          <option value="">Alle Bewertungen</option>
+          <option value="1">Ab 1 Stern</option>
+          <option value="2">Ab 2 Sternen</option>
+          <option value="3">Ab 3 Sternen</option>
+          <option value="4">Ab 4 Sternen</option>
+          <option value="5">5 Sterne</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="minimum-price">Preis von</label>
+        <div class="price-input">
+          <span aria-hidden="true">£</span>
+          <input id="minimum-price" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal">
+        </div>
+      </div>
+      <div class="filter-field">
+        <label for="maximum-price">Preis bis</label>
+        <div class="price-input">
+          <span aria-hidden="true">£</span>
+          <input id="maximum-price" type="number" min="0" step="0.01" placeholder="Beliebig" inputmode="decimal">
+        </div>
+      </div>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <h2 id="results-title">Bücher</h2>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </div>
+      <p id="status-message" class="status-message" role="status" aria-live="polite">Bücher werden geladen …</p>
+      <ul id="book-list" class="book-list" aria-label="Gefundene Bücher"></ul>
+    </section>
+    <footer class="page-footer">Mit Neugier lesen.</footer>
+  </main>
+</body>
+</html>
