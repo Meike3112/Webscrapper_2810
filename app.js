@@ -1,7 +1,7 @@
 // Trage hier deine Supabase-Projekt-URL und den Publishable key ein.
 // Verwende im Browser niemals einen Secret- oder service_role key.
-const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://jofslcjrgmmtlzbhvdoj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_JTgGE8suZpin-4eBziVJ8w__a5pvuqA";
 
 const titleSearch = document.querySelector("#title-search");
 const ratingFilter = document.querySelector("#rating-filter");
