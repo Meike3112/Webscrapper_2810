@@ -12,11 +12,27 @@ The initial data comes from [Books to Scrape](https://books.toscrape.com/), a we
 
 ## Data Persistence
 
-- `books.csv` is a local CSV copy containing `title`, `price`, and `rating`.
-- Supabase stores the books in a `books` table with matching fields.
-- The browser reads the `books` table through the Supabase REST API.
+**What I store**
 
-The CSV provides a simple local backup and is useful for testing or importing data without running the website. Supabase makes the data available to the browser so it can be filtered dynamically.
+I store the scraped book data in two places. The data includes the book `title`, `price`, and `rating`. I use the title to identify and search books, the price to filter by minimum and maximum price, and the rating to filter by minimum rating.
+
+**Where I store it**
+
+The `books.csv` file is a local CSV backup containing the scraped records. `scrape_books.py` creates this file and `import_books.py` can use it as input.
+
+The `books` table in Supabase stores the same records as structured data. It contains matching fields for `title`, `price`, and `rating`.
+
+**Why I store it**
+
+The CSV file provides a simple backup and makes it possible to test or import the data without repeatedly scraping the source website.
+
+I use Supabase as a central database so the browser can retrieve the book collection through the Supabase REST API. This allows the website to filter the books dynamically and avoids storing the complete dataset in the browser as a separate copy.
+
+**Data flow**
+
+`scrape_books.py` → `books.csv` → `import_books.py` → Supabase `books` table → browser
+
+The browser processes the filters locally. I do not store personal user data. The data comes from the learning website "Books to Scrape".
 
 ## User Interaction
 
@@ -29,6 +45,8 @@ Open the web page in a browser and use the search panel:
 
 All filters are applied directly in the browser; no account or login is required.
 
+![The website with a title, rating, and minimum-price filter applied](assets/user-interaction.png)
+
 ## Setup
 
 ### Prerequisites
@@ -38,6 +56,24 @@ All filters are applied directly in the browser; no account or login is required
 - A browser
 
 No third-party Python packages are required. The Python scripts use modules from the standard library.
+
+### Installation
+
+Open the project folder in a terminal:
+
+```bash
+cd Webscrapper_2810/Webscrapper_2810
+```
+
+Then follow this setup order:
+
+1. Install Python 3.
+2. Create a Supabase project.
+3. Create the `books` table described below.
+4. Configure `.env` for the Python scripts.
+5. Configure `app.js` with browser-safe Supabase credentials.
+6. Run the scraper or import the existing CSV file.
+7. Start the website locally.
 
 ### Supabase configuration
 
@@ -49,6 +85,8 @@ Create a `books` table in Supabase with at least these columns:
 | `price` | `text` or `numeric` |
 | `rating` | `text` or `numeric` |
 
+![The Supabase books table populated with the scraped book records](assets/supabase-books-table.png)
+
 Make `title` unique if you want the scraper's upsert behavior to work correctly. In Supabase, also make sure the browser key can read the table and the key used by the import script can insert or update records.
 
 Copy `.env.example` to `.env` in this project folder, then fill in the values:
@@ -58,7 +96,11 @@ SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
 SUPABASE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 ```
 
+![The Supabase project dashboard with the Project URL and Publishable key](assets/supabase-project-api.png)
+
 `SUPABASE_KEY` is used by the local Python import scripts. Use a publishable key with appropriately configured table policies where possible. If imports require a privileged key, keep it only in the ignored local `.env`; never put it in browser code or commit it. The browser uses its own publishable key and should have only the access allowed by your Supabase policies.
+
+The `.env` file is ignored by Git and must not be committed. If the `.env` credentials are missing or invalid, the Python scripts cannot upload or update the `books` table.
 
 Replace the placeholder values in `app.js` with the same project URL and a browser-safe publishable key:
 
@@ -97,9 +139,20 @@ Then visit `http://localhost:8000`. The project page is unavailable until valid 
 
 ## Learning
 
-This project demonstrates extracting structured data from HTML with a parser, normalizing scraped values, saving CSV and database representations, retrieving Supabase records from JavaScript, and applying client-side filters.
+As in my previous project, I started this project with no prior programming experience and used VS Code AI assistance to understand unfamiliar concepts and build the application step by step.
 
-One technical challenge is handling HTML structure and text formats such as currency symbols and written rating names (`Three`). The scraper targets the site's book-card elements and validates required fields; the browser parses prices and converts written or numeric ratings for filtering and display.
+### What I learned
+
+I discovered that web scraping involves retrieving HTML from a website and extracting structured information. In this project, Python requests the “Books to Scrape” website and identifies HTML elements and CSS classes to collect book titles, prices, and ratings.
+
+I also gained a better understanding of how data moves through an application: `scrape_books.py` collects the records, `books.csv` provides a local backup, and Supabase stores the data for the website. Python imports or updates the records through the Supabase API, while JavaScript retrieves them and applies the filters in the browser.
+
+I learned that the application must be tested as a complete data flow. Because `app.js` retrieves data with `fetch`, opening `index.html` directly was not sufficient. I served the page locally with `python3 -m http.server 8000`, opened `http://localhost:8000`, and checked the Python output, Supabase table, and browser console when data was missing or displayed incorrectly.
+
+### Challenges and solutions
+
+- **Working with inconsistent text formats:** The website stores ratings as words such as `Three`, while the filtering logic needs numerical values. Prices also contain currency symbols. I handled prices and ratings in `app.js` with parsing functions that remove irrelevant characters and convert written ratings into numbers. The scraper additionally validates that each record contains a title, price, and rating before it is added to the result.
+- **Separating scraping from importing:** I decided to give the two scripts distinct responsibilities instead of requiring every run to perform both tasks. `scrape_books.py` downloads the website, extracts the first 10 books, writes `books.csv`, and uploads the records to Supabase. `import_books.py` reads an existing CSV and sends those records to Supabase. This makes updating the source data and reimporting a local backup independent workflows.
 
 ## Limitations and Assistance
 
@@ -109,7 +162,7 @@ One technical challenge is handling HTML structure and text formats such as curr
 - If the source website changes its HTML structure, the scraper may stop finding complete records.
 - Supabase credentials and table access policies must be configured manually. A missing or invalid browser key causes the page to show an error instead of book cards.
 - The project uses the Python standard library, Supabase REST API, Google Fonts, and locally authored HTML, CSS, and JavaScript.
-- No third-party Python packages are required. The source files do not document any tutorials or external code; add any actually used sources before publishing.
-- AI assistance was used to draft this README. Add any other AI tools or assistance used during implementation if applicable.
+- No third-party Python packages are required.
+- I used VS Code AI assistance to develop and document the project. The AI helped explain programming concepts, identify and solve errors, and create the initial text for the README.
 - No project license is included. Choose and add a license before publishing if you want to specify reuse terms.
 - Before redistributing collected data, check the source website's current terms and data-use expectations.
