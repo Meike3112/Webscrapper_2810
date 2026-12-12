@@ -26,11 +26,14 @@ The `books` table in Supabase stores the same records as structured data. It con
 
 The CSV file provides a simple backup and makes it possible to test or import the data without repeatedly scraping the source website.
 
-I use Supabase as a central database so the browser can retrieve the book collection through the Supabase REST API. This allows the website to filter the books dynamically and avoids storing the complete dataset in the browser as a separate copy.
+I use Supabase as a central database so the browser can retrieve the book collection through the Supabase REST API. This allows the website to filter the books dynamically and keeps Supabase as the persistent source of the records.
 
 **Data flow**
 
-`scrape_books.py` → `books.csv` → `import_books.py` → Supabase `books` table → browser
+- `scrape_books.py` creates `books.csv`.
+- `scrape_books.py` can upload the records directly to the Supabase `books` table.
+- `import_books.py` can import `books.csv` into the Supabase `books` table.
+- The browser retrieves the records from the Supabase `books` table.
 
 The browser processes the filters locally. I do not store personal user data. The data comes from the learning website "Books to Scrape".
 
@@ -59,7 +62,7 @@ No third-party Python packages are required. The Python scripts use modules from
 
 ### Installation
 
-Open the project folder in a terminal:
+After cloning the repository, open the project folder in a terminal:
 
 ```bash
 cd Webscrapper_2810/Webscrapper_2810
