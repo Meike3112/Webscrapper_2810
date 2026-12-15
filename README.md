@@ -164,6 +164,8 @@ I learned that the application must be tested as a complete data flow. Because `
 - The interface does not support sorting, pagination, or adding and deleting books.
 - If the source website changes its HTML structure, the scraper may stop finding complete records.
 - Supabase credentials and table access policies must be configured manually. A missing or invalid browser key causes the page to show an error instead of book cards.
+- The Supabase project is currently intended for a Free Plan project. Supabase may pause a Free Plan project after about seven days with insufficient database activity. A paused project cannot serve the REST API or database to the website until it is manually restored from the Supabase Dashboard. Data and configuration can be restored within one year after pausing, but paid projects are not paused for inactivity.
+- Free Plan projects do not include scheduled automatic backups. The local `books.csv` file is therefore useful as an additional export, but it does not replace live database backups or regular Supabase data exports.
 - The project uses the Python standard library, Supabase REST API, Google Fonts, and locally authored HTML, CSS, and JavaScript.
 - No third-party Python packages are required.
 - I used VS Code AI assistance to develop and document the project. The AI helped explain programming concepts, identify and solve errors, and create the initial text for the README.
