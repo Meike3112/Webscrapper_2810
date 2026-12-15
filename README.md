@@ -65,7 +65,7 @@ No third-party Python packages are required. The Python scripts use modules from
 After cloning the repository, open the project folder in a terminal:
 
 ```bash
-cd Webscrapper_2810/Webscrapper_2810
+cd Webscrapper_2810
 ```
 
 Then follow this setup order:
@@ -85,8 +85,10 @@ Create a `books` table in Supabase with at least these columns:
 | Column | Suggested type |
 | --- | --- |
 | `title` | `text` |
-| `price` | `text` or `numeric` |
-| `rating` | `text` or `numeric` |
+| `price` | `text` |
+| `rating` | `text` |
+
+The scraper and CSV keep the source values unchanged, for example `£51.77` for `price` and `Three` for `rating`. The browser converts these text values to numbers for filtering.
 
 ![The Supabase books table populated with the scraped book records](assets/supabase-books-table.png)
 
