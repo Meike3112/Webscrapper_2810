@@ -32,6 +32,7 @@
 - The type and permissions of the separate local import credential were not verified. Keep any privileged import credential local and out of browser code and Git history.
 - The existing `anon` read policy makes book data readable to visitors. Review it before publishing if public read access is not intended.
 - Import scripts need write access. No public write policy was added; configure a suitably restricted import method rather than granting unrestricted anonymous writes.
+- `import_books.py` is intended for a one-time import into an empty Supabase `books` table. Reimporting matching titles can fail when `title` has a unique constraint. Use `scrape_books.py` to refresh existing records and add new records based on the title.
 - The Supabase Free Plan project may be paused after about seven days of insufficient database activity. While paused, the database and REST API are unavailable to the website until the project owner restores it from the Supabase Dashboard. Supabase describes a one-year restore window after pausing. Free Plan projects do not include scheduled automatic backups, so the local CSV export should be retained as an additional backup. Paid plans are not paused for inactivity.
 - No project license is present, and the source website's current reuse terms were not checked.
 - This audit does not prove that the repository or its complete history is free of sensitive information; heuristic scans can miss secrets and personal data.

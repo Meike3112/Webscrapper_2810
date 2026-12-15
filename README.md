@@ -132,6 +132,8 @@ To import the CSV separately:
 python3 import_books.py
 ```
 
+`import_books.py` is intended for a one-time import into an empty Supabase `books` table. It inserts rows from `books.csv`. If the table already contains a matching title and `title` has a unique constraint, the import fails. To refresh existing records from Books to Scrape, run `python3 scrape_books.py`, which updates existing rows and inserts new ones based on the title.
+
 ### Run the website
 
 Because the page uses `fetch`, serve it over HTTP rather than opening `index.html` directly as a local file:
